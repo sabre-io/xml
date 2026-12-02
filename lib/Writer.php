@@ -138,9 +138,7 @@ class Writer extends \XMLWriter
                     $result = $this->startElement($localName);
                     $this->writeAttribute('xmlns', '');
                 } else {
-                    if (!isset($this->adhocNamespaces[$namespace])) {
-                        $this->adhocNamespaces[$namespace] = 'x'.(count($this->adhocNamespaces) + 1);
-                    }
+                    $this->adhocNamespaces[$namespace] ??= 'x'.(count($this->adhocNamespaces) + 1);
                     $result = $this->startElementNS($this->adhocNamespaces[$namespace], $localName, $namespace);
                 }
             }
@@ -233,10 +231,7 @@ class Writer extends \XMLWriter
             return parent::writeAttribute($name, $value);
         }
 
-        list(
-            $namespace,
-            $localName,
-        ) = Service::parseClarkNotation($name);
+        [$namespace, $localName] = Service::parseClarkNotation($name);
 
         if (array_key_exists($namespace, $this->namespaceMap)) {
             // It's an attribute with a namespace we know
@@ -247,9 +242,7 @@ class Writer extends \XMLWriter
         }
 
         // We don't know the namespace, we must add it in-line
-        if (!isset($this->adhocNamespaces[$namespace])) {
-            $this->adhocNamespaces[$namespace] = 'x'.(count($this->adhocNamespaces) + 1);
-        }
+        $this->adhocNamespaces[$namespace] ??= 'x'.(count($this->adhocNamespaces) + 1);
 
         return $this->writeAttributeNS(
             $this->adhocNamespaces[$namespace],
