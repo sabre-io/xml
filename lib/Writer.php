@@ -231,10 +231,7 @@ class Writer extends \XMLWriter
             return parent::writeAttribute($name, $value);
         }
 
-        list(
-            $namespace,
-            $localName,
-        ) = Service::parseClarkNotation($name);
+        [$namespace, $localName] = Service::parseClarkNotation($name);
 
         if (array_key_exists($namespace, $this->namespaceMap)) {
             // It's an attribute with a namespace we know
