@@ -106,11 +106,6 @@ trait ContextStackTrait
      */
     public function popContext(): void
     {
-        list(
-            $this->elementMap,
-            $this->contextUri,
-            $this->namespaceMap,
-            $this->classMap,
-        ) = array_pop($this->contextStack);
+        [$this->elementMap, $this->contextUri, $this->namespaceMap, $this->classMap] = array_pop($this->contextStack);
     }
 }
