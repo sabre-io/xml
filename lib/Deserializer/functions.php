@@ -86,7 +86,9 @@ function keyValue(Reader $reader, ?string $namespace = null): array
                 $values[$reader->localName] = $reader->parseCurrentElement()['value'];
             } else {
                 $clark = $reader->getClark();
-                $values[$clark] = $reader->parseCurrentElement()['value'];
+                if (null !== $clark) {
+                    $values[$clark] = $reader->parseCurrentElement()['value'];
+                }
             }
         } else {
             if (!$reader->read()) {
@@ -359,7 +361,6 @@ function functionCaller(Reader $reader, callable $func, string $namespace)
         // We have a string that should refer to a method that exists, like "MyClass::someMethod"
         // ReflectionMethod knows how to handle that as-is
         if (PHP_VERSION_ID >= 80400) {
-            // @phpstan-ignore staticMethod.notFound
             $ref = \ReflectionMethod::createFromMethodName($func);
         } else {
             $ref = new \ReflectionMethod($func);
