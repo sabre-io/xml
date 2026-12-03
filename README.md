@@ -3,6 +3,12 @@ sabre/xml
 
 ![Build Status](https://github.com/sabre-io/xml/actions/workflows/ci.yml/badge.svg)
 
+| release | branch | minimum PHP version |
+|---------|------------------------------|
+| 4.1     | master | PHP 8.2             |
+| 4.0     | v4.0   | PHP 7.4             |
+| 3.0     | v3     | PHP 7.4             |
+
 The sabre/xml library is a specialized XML reader and writer.
 
 Documentation
