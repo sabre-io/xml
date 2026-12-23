@@ -46,6 +46,11 @@ class Writer extends \XMLWriter
     protected array $adhocNamespaces = [];
 
     /**
+     * The number of the last prefix that was generated for $adhocNamespaces.
+     */
+    private int $lastGeneratedPrefix = 0;
+
+    /**
      * When the first element is written, this flag is set to true.
      *
      * This ensures that the namespaces in the namespaces map are only written
@@ -138,7 +143,7 @@ class Writer extends \XMLWriter
                     $result = $this->startElement($localName);
                     $this->writeAttribute('xmlns', '');
                 } else {
-                    $this->adhocNamespaces[$namespace] ??= 'x'.(count($this->adhocNamespaces) + 1);
+                    $this->adhocNamespaces[$namespace] ??= $this->generatePrefix();
                     $result = $this->startElementNS($this->adhocNamespaces[$namespace], $localName, $namespace);
                 }
             }
@@ -255,7 +260,7 @@ class Writer extends \XMLWriter
         }
 
         // We don't know the namespace, we must add it in-line
-        $this->adhocNamespaces[$namespace] ??= 'x'.(count($this->adhocNamespaces) + 1);
+        $this->adhocNamespaces[$namespace] ??= $this->generatePrefix();
 
         return $this->writeAttributeNS(
             $this->adhocNamespaces[$namespace],
@@ -263,5 +268,19 @@ class Writer extends \XMLWriter
             $namespace,
             $value
         );
+    }
+
+    /**
+     * Generates a prefix that isn't used for any other namespace.
+     */
+    private function generatePrefix(): string
+    {
+        $number = max($this->lastGeneratedPrefix, count($this->adhocNamespaces));
+        do {
+            ++$number;
+        } while (in_array('x'.$number, $this->namespaceMap, true));
+        $this->lastGeneratedPrefix = $number;
+
+        return 'x'.$number;
     }
 }
