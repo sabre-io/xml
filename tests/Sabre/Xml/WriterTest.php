@@ -414,4 +414,61 @@ HI
 HI
         );
     }
+
+    public function testAttributeWithoutNamespace(): void
+    {
+        $this->compare([
+            '{http://sabredav.org/ns}root' => [
+                'attributes' => ['{}attr' => 'value'],
+            ],
+        ], <<<HI
+<?xml version="1.0"?>
+<s:root xmlns:s="http://sabredav.org/ns" attr="value"/>
+
+HI
+        );
+    }
+
+    public function testXmlNamespaceAttribute(): void
+    {
+        $this->compare([
+            '{http://sabredav.org/ns}root' => [
+                'attributes' => ['{http://www.w3.org/XML/1998/namespace}lang' => 'en'],
+            ],
+        ], <<<HI
+<?xml version="1.0"?>
+<s:root xmlns:s="http://sabredav.org/ns" xml:lang="en"/>
+
+HI
+        );
+    }
+
+    /**
+     * @dataProvider emptyPrefixes
+     */
+    public function testAttributeInDefaultNamespace(?string $prefix): void
+    {
+        $this->writer->namespaceMap['http://sabredav.org/ns'] = $prefix;
+        $this->compare([
+            '{http://sabredav.org/ns}root' => [
+                'attributes' => ['{http://sabredav.org/ns}attr' => 'value'],
+            ],
+        ], <<<HI
+<?xml version="1.0"?>
+<root xmlns="http://sabredav.org/ns" x1:attr="value" xmlns:x1="http://sabredav.org/ns"/>
+
+HI
+        );
+    }
+
+    /**
+     * @return array<string, array{?string}>
+     */
+    public static function emptyPrefixes(): array
+    {
+        return [
+            'null' => [null],
+            'empty string' => [''],
+        ];
+    }
 }
