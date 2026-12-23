@@ -233,7 +233,20 @@ class Writer extends \XMLWriter
 
         [$namespace, $localName] = Service::parseClarkNotation($name);
 
-        if (array_key_exists($namespace, $this->namespaceMap)) {
+        if ('' === $namespace) {
+            // Attributes without a namespace don't have a prefix.
+            return $this->writeAttribute($localName, $value);
+        }
+
+        if ('http://www.w3.org/XML/1998/namespace' === $namespace) {
+            // This namespace is always bound to the xml prefix, and must not be
+            // bound to any other prefix.
+            return $this->writeAttribute('xml:'.$localName, $value);
+        }
+
+        // The default namespace doesn't apply to attributes, so if the namespace
+        // is mapped to an empty prefix, the attribute still needs its own prefix.
+        if ('' !== ($this->namespaceMap[$namespace] ?? '')) {
             // It's an attribute with a namespace we know
             return $this->writeAttribute(
                 $this->namespaceMap[$namespace].':'.$localName,
