@@ -1,10 +1,28 @@
 ChangeLog
 =========
 
+4.1.1 (2026-12-24)
+------------------
+* #328 test: fix phunit10 deprecations (@phil-davis)
+* #329 test: migrate to phpunit 11 (@phil-davis)
+* #330 ci: pin GitHub actions to SHA (@phil-davis)
+* #331 ci: add rector DataProvider rules (@phil-davis)
+* #343 chore: remove deprecated AddParamArrayDocblockFromDataProviderRector::class (@phil-davis)
+* #344 chore(ci): add failOnDeprecation to PHPunit config with ReflectionMethod code changes (@phil-davis)
+* #345 chore: apply rector IfToNullCoalescingAssignRector rule (@phil-davis)
+* #336 ci: add PHP 8.6 (@phil-davis)
+
 4.1.0 (2026-04-27)
 ------------------
 * #325 chore: support PHP 8.2 and up ( @phil-davis )
 * *326 chore: remove phpVersion from phpstan.neon ( @phil-davis )
+
+4.0.8 (2026-12-24)
+------------------
+* #349 apply changes suggested by rector (@phil-davis)
+* #350 ci: bump workflow actions versions (@phil-davis)
+* #351 ci: add PHP 8.6 (@phil-davis)
+* #358 chore: backport ReflectionMethod change to v4.0 (@phil-davis)
 
 4.0.7 (2026-04-02)
 ------------------
@@ -46,10 +64,17 @@ ChangeLog
 ------------------
 * #226 Allow sabre/uri major version 3 ( @phil-davis )
 
+3.0.8 (2026-12-24)
+------------------
+* #353 apply rector changes to list and if statements (@phil-davis)
+* #354 ci: bump workflow actions versions (@phil-davis)
+* #355 ci: add PHP 8.6 (@phil-davis)
+* #364 backport Deserializer functionCaller changes (@phil-davis)
+
 3.0.7 (2026-04-02)
 ------------------
 * #318 phpstan major version 2 (@phil-davis)
-* *320 add rector and run in CI (@phil-davis)
+* #320 add rector and run in CI (@phil-davis)
 
 3.0.6 (2024-09-06)
 ------------------
