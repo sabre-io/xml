@@ -1,6 +1,12 @@
 ChangeLog
 =========
 
+3.0.9 (2026-12-24)
+------------------
+* #372 fix: write valid names for attributes in clark-notation (@marco8154)
+* #374 fix: do not generate prefixes that are used in the namespace map (@marco8154)
+* #376 fix: restore the default namespace after elements without a namespace (@marco8154)
+
 3.0.8 (2026-12-24)
 ------------------
 * #353 apply rector changes to list and if statements (@phil-davis)
