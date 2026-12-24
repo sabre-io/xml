@@ -215,6 +215,34 @@ HI
         );
     }
 
+    public function testGeneratedPrefixIsNotInNamespaceMap(): void
+    {
+        $this->writer->namespaceMap = [
+            'http://sabredav.org/ns' => 'x1',
+            'http://sabredav.org/ns2' => 'x3',
+        ];
+        $this->compare([
+            '{http://sabredav.org/ns}root' => [
+                '{urn:foo}elem1' => [
+                    '{http://sabredav.org/ns}elem2' => null,
+                ],
+                '{urn:bar}elem3' => null,
+                '{urn:baz}elem4' => null,
+            ],
+        ], <<<HI
+<?xml version="1.0"?>
+<x1:root xmlns:x1="http://sabredav.org/ns" xmlns:x3="http://sabredav.org/ns2">
+ <x2:elem1 xmlns:x2="urn:foo">
+  <x1:elem2/>
+ </x2:elem1>
+ <x4:elem3 xmlns:x4="urn:bar"/>
+ <x5:elem4 xmlns:x5="urn:baz"/>
+</x1:root>
+
+HI
+        );
+    }
+
     public function testEmptyNamespace(): void
     {
         // Empty namespaces are allowed, so we should support this.
