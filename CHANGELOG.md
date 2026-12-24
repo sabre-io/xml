@@ -1,10 +1,17 @@
 ChangeLog
 =========
 
+3.0.8 (2026-12-24)
+------------------
+* #353 apply rector changes to list and if statements (@phil-davis)
+* #354 ci: bump workflow actions versions (@phil-davis)
+* #355 ci: add PHP 8.6 (@phil-davis)
+* #364 backport Deserializer functionCaller changes (@phil-davis)
+
 3.0.7 (2026-04-02)
 ------------------
 * #318 phpstan major version 2 (@phil-davis)
-* *320 add rector and run in CI (@phil-davis)
+* #320 add rector and run in CI (@phil-davis)
 
 3.0.6 (2024-09-06)
 ------------------
