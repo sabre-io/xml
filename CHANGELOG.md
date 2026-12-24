@@ -1,6 +1,12 @@
 ChangeLog
 =========
 
+4.1.2 (2026-12-24)
+------------------
+* #368 fix: write valid names for attributes in clark-notation (@marco8154)
+* #369 fix: do not generate prefixes that are used in the namespace map (@marco8154)
+* #370 fix: restore the default namespace after elements without a namespace (@marco8154)
+
 4.1.1 (2026-12-24)
 ------------------
 * #328 test: fix phunit10 deprecations (@phil-davis)
@@ -16,6 +22,12 @@ ChangeLog
 ------------------
 * #325 chore: support PHP 8.2 and up ( @phil-davis )
 * *326 chore: remove phpVersion from phpstan.neon ( @phil-davis )
+
+4.0.9 (2026-12-24)
+------------------
+* #371 fix: write valid names for attributes in clark-notation (@marco8154)
+* #373 fix: do not generate prefixes that are used in the namespace map (@marco8154)
+* #375 fix: restore the default namespace after elements without a namespace (@marco8154)
 
 4.0.8 (2026-12-24)
 ------------------
@@ -63,6 +75,12 @@ ChangeLog
 4.0.0 (2022-09-26)
 ------------------
 * #226 Allow sabre/uri major version 3 ( @phil-davis )
+
+3.0.9 (2026-12-24)
+------------------
+* #372 fix: write valid names for attributes in clark-notation (@marco8154)
+* #374 fix: do not generate prefixes that are used in the namespace map (@marco8154)
+* #376 fix: restore the default namespace after elements without a namespace (@marco8154)
 
 3.0.8 (2026-12-24)
 ------------------
