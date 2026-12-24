@@ -342,6 +342,46 @@ HI
         );
     }
 
+    public function testDefaultNamespaceInsideEmptyNamespace(): void
+    {
+        $this->writer->namespaceMap['http://sabredav.org/ns'] = null;
+        $this->compare([
+            '{http://sabredav.org/ns}root' => [
+                '{http://sabredav.org/ns}elem1' => null,
+                '{}elem2' => [
+                    '{http://sabredav.org/ns}elem3' => null,
+                ],
+            ],
+        ], <<<HI
+<?xml version="1.0"?>
+<root xmlns="http://sabredav.org/ns">
+ <elem1/>
+ <elem2 xmlns="">
+  <elem3 xmlns="http://sabredav.org/ns"/>
+ </elem2>
+</root>
+
+HI
+        );
+    }
+
+    public function testRootInEmptyNamespaceWithDefaultNamespace(): void
+    {
+        $this->writer->namespaceMap['http://sabredav.org/ns'] = null;
+        $this->compare([
+            '{}root' => [
+                '{http://sabredav.org/ns}elem1' => null,
+            ],
+        ], <<<HI
+<?xml version="1.0"?>
+<root xmlns="">
+ <elem1 xmlns="http://sabredav.org/ns"/>
+</root>
+
+HI
+        );
+    }
+
     public function testWriteElement(): void
     {
         $this->writer->writeElement('{http://sabredav.org/ns}foo', 'content');

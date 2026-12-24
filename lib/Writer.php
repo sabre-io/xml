@@ -59,6 +59,15 @@ class Writer extends \XMLWriter
     protected bool $namespacesWritten = false;
 
     /**
+     * When an element without a namespace is written, it resets the default
+     * namespace, and this flag is set to true.
+     *
+     * From there on, elements in the default namespace have to declare it again,
+     * because they may be a descendant of such an element.
+     */
+    private bool $defaultNamespaceReset = false;
+
+    /**
      * Writes a value to the output stream.
      *
      * The following values are supported:
@@ -131,15 +140,17 @@ class Writer extends \XMLWriter
                 Service::parseClarkNotation($name);
 
             if (array_key_exists($namespace, $this->namespaceMap)) {
-                $result = $this->startElementNS(
-                    '' === $this->namespaceMap[$namespace] ? null : $this->namespaceMap[$namespace],
+                $prefix = '' === $this->namespaceMap[$namespace] ? null : $this->namespaceMap[$namespace];
+                $result = $this->startElementNs(
+                    $prefix,
                     $localName,
-                    null
+                    null === $prefix && $this->defaultNamespaceReset ? $namespace : null
                 );
             } else {
                 // An empty namespace means it's the global namespace. This is
                 // allowed, but it mustn't get a prefix.
                 if ('' === $namespace) {
+                    $this->defaultNamespaceReset = true;
                     $result = $this->startElement($localName);
                     $this->writeAttribute('xmlns', '');
                 } else {
@@ -153,7 +164,11 @@ class Writer extends \XMLWriter
 
         if (!$this->namespacesWritten) {
             foreach ($this->namespaceMap as $namespace => $prefix) {
-                $this->writeAttribute($prefix ? 'xmlns:'.$prefix : 'xmlns', $namespace);
+                if (is_string($prefix) && '' !== $prefix) {
+                    $this->writeAttribute('xmlns:'.$prefix, $namespace);
+                } elseif (!$this->defaultNamespaceReset) {
+                    $this->writeAttribute('xmlns', $namespace);
+                }
             }
             $this->namespacesWritten = true;
         }
