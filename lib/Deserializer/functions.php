@@ -317,7 +317,7 @@ function mixedContent(Reader $reader): array
     while (true) {
         if (Reader::ELEMENT == $reader->nodeType) {
             $content[] = $reader->parseCurrentElement();
-        } elseif ($reader->depth >= $previousDepth && in_array($reader->nodeType, [Reader::TEXT, Reader::CDATA, Reader::WHITESPACE])) {
+        } elseif ($reader->depth >= $previousDepth && in_array($reader->nodeType, [Reader::TEXT, Reader::CDATA, Reader::WHITESPACE, Reader::SIGNIFICANT_WHITESPACE])) {
             $content[] = $reader->value;
             $reader->read();
         } elseif (Reader::END_ELEMENT == $reader->nodeType) {
