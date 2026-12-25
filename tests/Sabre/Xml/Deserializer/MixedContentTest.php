@@ -33,4 +33,28 @@ XML;
 
         self::assertEquals($expected, $result);
     }
+
+    public function testDeserializeWhitespaceBetweenElements(): void
+    {
+        $service = new Service();
+        $service->elementMap['{}p'] = 'Sabre\Xml\Deserializer\mixedContent';
+
+        $result = $service->parse('<p><b>Hello</b> <i>world</i></p>');
+
+        $expected = [
+            [
+                'name' => '{}b',
+                'value' => 'Hello',
+                'attributes' => [],
+            ],
+            ' ',
+            [
+                'name' => '{}i',
+                'value' => 'world',
+                'attributes' => [],
+            ],
+        ];
+
+        self::assertEquals($expected, $result);
+    }
 }

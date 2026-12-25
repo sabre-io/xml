@@ -319,7 +319,7 @@ function mixedContent(Reader $reader): array
     while (true) {
         if (Reader::ELEMENT === $reader->nodeType) {
             $content[] = $reader->parseCurrentElement();
-        } elseif ($reader->depth >= $previousDepth && in_array($reader->nodeType, [Reader::TEXT, Reader::CDATA, Reader::WHITESPACE], true)) {
+        } elseif ($reader->depth >= $previousDepth && in_array($reader->nodeType, [Reader::TEXT, Reader::CDATA, Reader::WHITESPACE, Reader::SIGNIFICANT_WHITESPACE], true)) {
             $content[] = $reader->value;
             $reader->read();
         } elseif (Reader::END_ELEMENT === $reader->nodeType) {
