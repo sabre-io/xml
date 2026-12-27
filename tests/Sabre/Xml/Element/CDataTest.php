@@ -6,6 +6,7 @@ namespace Sabre\Xml\Element;
 
 use PHPUnit\Framework\TestCase;
 use Sabre\Xml\Reader;
+use Sabre\Xml\Service;
 use Sabre\Xml\Writer;
 
 class CDataTest extends TestCase
@@ -51,5 +52,16 @@ BLA;
 XML;
 
         self::assertEquals($expected, $output);
+    }
+
+    public function testSerializeEndOfSection(): void
+    {
+        $value = 'a]]>b ]]]]>> <c>';
+
+        $service = new Service();
+        $output = $service->write('root', new Cdata($value));
+
+        self::assertStringContainsString('<root><![CDATA[a]]]]><![CDATA[>b ', $output);
+        self::assertSame($value, $service->parse($output));
     }
 }

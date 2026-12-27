@@ -50,6 +50,7 @@ class Cdata implements Xml\XmlSerializable
      */
     public function xmlSerialize(Xml\Writer $writer): void
     {
-        $writer->writeCdata($this->value);
+        // A CDATA section ends at the first ]]>, so it has to be split there.
+        $writer->writeCdata(str_replace(']]>', ']]]]><![CDATA[>', $this->value));
     }
 }
