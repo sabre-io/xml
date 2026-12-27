@@ -85,10 +85,14 @@ class Uri implements Xml\Element
      */
     public static function xmlDeserialize(Xml\Reader $reader)
     {
+        // readText() would leave an empty element, and stays at the end of others.
+        $uri = $reader->isEmptyElement ? '' : $reader->readText();
+        $reader->next();
+
         return new self(
             resolve(
                 (string) $reader->contextUri,
-                $reader->readText()
+                $uri
             )
         );
     }
