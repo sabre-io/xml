@@ -375,18 +375,18 @@ function functionCaller(Reader $reader, callable $func, string $namespace)
     }
 
     $reader->read();
-    do {
-        if (Reader::ELEMENT === $reader->nodeType && $reader->namespaceURI == $namespace) {
+    while (Reader::END_ELEMENT !== $reader->nodeType) {
+        if (Reader::ELEMENT === $reader->nodeType && $reader->namespaceURI === $namespace) {
             if (array_key_exists($reader->localName, $funcArgs)) {
                 $funcArgs[$reader->localName] = $reader->parseCurrentElement()['value'];
             } else {
                 // Ignore property
                 $reader->next();
             }
-        } else {
-            $reader->read();
+        } elseif (!$reader->read()) {
+            break;
         }
-    } while (Reader::END_ELEMENT !== $reader->nodeType);
+    }
     $reader->read();
 
     return $func(...array_values($funcArgs));
