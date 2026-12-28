@@ -103,6 +103,8 @@ XML;
                     break;
                 case Reader::CDATA:
                 case Reader::TEXT:
+                case Reader::WHITESPACE:
+                case Reader::SIGNIFICANT_WHITESPACE:
                     $writer->text(
                         $reader->value
                     );
