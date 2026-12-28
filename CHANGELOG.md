@@ -1,6 +1,14 @@
 ChangeLog
 =========
 
+4.1.3 (2026-12-28)
+------------------
+* #380 Keep whitespace between elements in mixedContent (@ardazeybek-dev)
+* #384 fix: functionCaller skips the next elements when its element is empty (@dchaudhari7177)
+* #383 fix: write valid CDATA sections when the value contains ]]> (@dchaudhari7177)
+* #385 fix: elements after a Uri element are lost (@dchaudhari7177)
+* #386 fix: XmlFragment loses the whitespace between elements (@dchaudhari7177)
+
 4.1.2 (2026-12-24)
 ------------------
 * #368 fix: write valid names for attributes in clark-notation (@marco8154)
@@ -22,6 +30,14 @@ ChangeLog
 ------------------
 * #325 chore: support PHP 8.2 and up ( @phil-davis )
 * *326 chore: remove phpVersion from phpstan.neon ( @phil-davis )
+
+4.0.10 (2026-12-28)
+-------------------
+* #381 Keep whitespace between elements in mixedContent (@ardazeybek-dev)
+* #387 fix: functionCaller skips the next elements when its element is empty (@dchaudhari7177)
+* #389 fix: write valid CDATA sections when the value contains ]]> (@dchaudhari7177)
+* #391 fix: elements after a Uri element are lost (@dchaudhari7177)
+* #393 fix: XmlFragment loses the whitespace between elements (@dchaudhari7177)
 
 4.0.9 (2026-12-24)
 ------------------
@@ -75,6 +91,14 @@ ChangeLog
 4.0.0 (2022-09-26)
 ------------------
 * #226 Allow sabre/uri major version 3 ( @phil-davis )
+
+3.0.10 (2026-12-28)
+-------------------
+* #382 Keep whitespace between elements in mixedContent (@ardazeybek-dev)
+* #388 fix: functionCaller skips the next elements when its element is empty (@dchaudhari7177)
+* #390 fix: write valid CDATA sections when the value contains ]]> (@dchaudhari7177)
+* #392 fix: elements after a Uri element are lost (@dchaudhari7177)
+* #394 fix: XmlFragment loses the whitespace between elements (@dchaudhari7177)
 
 3.0.9 (2026-12-24)
 ------------------
