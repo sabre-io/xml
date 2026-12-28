@@ -105,6 +105,14 @@ BLA;
                 '<foo:element xmlns:foo="http://example.org/ns" xmlns="http://sabredav.org/ns"><child a="b"/></foo:element>',
                 '<x1:element xmlns:x1="http://example.org/ns"><child a="b"/></x1:element>',
             ],
+            [
+                '<b>Hello</b> <i>world</i>',
+                '<b xmlns="http://sabredav.org/ns">Hello</b> <i xmlns="http://sabredav.org/ns">world</i>',
+            ],
+            [
+                "<p>\n  <b>Hello</b>\n</p>\n",
+                "<p xmlns=\"http://sabredav.org/ns\">\n  <b>Hello</b>\n</p>\n",
+            ],
         ];
     }
 
