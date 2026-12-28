@@ -72,4 +72,37 @@ XML;
 
         self::assertEquals($expected, $output);
     }
+
+    public function testDeserializeSiblings(): void
+    {
+        $input = <<<BLA
+<?xml version="1.0"?>
+<root xmlns="http://sabredav.org/ns">
+  <links><uri>/foo</uri><uri>/bar</uri><uri/><uri></uri></links>
+  <links><uri/></links>
+  <title>baz</title>
+</root>
+BLA;
+
+        $reader = new Reader();
+        $reader->contextUri = 'http://example.org/';
+        $reader->elementMap = [
+            '{http://sabredav.org/ns}uri' => Uri::class,
+        ];
+        $reader->XML($input);
+
+        [$first, $second, $title] = $reader->parse()['value'];
+
+        self::assertEquals(
+            [
+                new Uri('http://example.org/foo'),
+                new Uri('http://example.org/bar'),
+                new Uri('http://example.org/'),
+                new Uri('http://example.org/'),
+            ],
+            array_column($first['value'], 'value')
+        );
+        self::assertEquals([new Uri('http://example.org/')], array_column($second['value'], 'value'));
+        self::assertSame('baz', $title['value']);
+    }
 }
