@@ -115,6 +115,22 @@ XML;
             $output
         );
     }
+
+    public function testDeserializeFunctionCallerNoChildren(): void
+    {
+        $input = <<<XML
+<?xml version="1.0"?>
+<people xmlns="urn:foo"><person></person><person/><person><name>John</name></person></people>
+XML;
+
+        $reader = new Reader();
+        $reader->XML($input);
+        $reader->elementMap['{urn:foo}person'] = (fn (Reader $reader) => functionCaller($reader, fn (?string $name): string => 'name: '.$name, 'urn:foo'));
+
+        $output = $reader->parse();
+
+        self::assertSame(['name: ', null, 'name: John'], array_column($output['value'], 'value'));
+    }
 }
 
 final readonly class Person
