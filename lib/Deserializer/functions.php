@@ -342,7 +342,8 @@ function mixedContent(Reader $reader): array
  *
  * @return mixed whatever the 'func' callable returns
  *
- * @throws \InvalidArgumentException|\ReflectionException
+ * @throws \InvalidArgumentException
+ * @throws \ReflectionException
  */
 function functionCaller(Reader $reader, callable $func, string $namespace)
 {
