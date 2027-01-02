@@ -36,10 +36,10 @@ XML;
 
         $reader = new Reader();
         $reader->XML($input);
-        $reader->elementMap['{urn:foo}person'] = (fn (Reader $reader) => functionCaller($reader, [Person::class, 'fromXml'], 'urn:foo'));
-        $reader->elementMap['{urn:foo}address'] = (fn (Reader $reader) => functionCaller($reader, [Address::class, 'fromXml'], 'urn:foo'));
-        $reader->elementMap['{urn:foo}language'] = (fn (Reader $reader) => functionCaller($reader, [Language::class, 'fromXml'], 'urn:foo'));
-        $reader->elementMap['{urn:foo}languages'] = (fn (Reader $reader) => repeatingElements($reader, '{urn:foo}language'));
+        $reader->elementMap['{urn:foo}person'] = fn (Reader $reader) => functionCaller($reader, [Person::class, 'fromXml'], 'urn:foo');
+        $reader->elementMap['{urn:foo}address'] = fn (Reader $reader) => functionCaller($reader, [Address::class, 'fromXml'], 'urn:foo');
+        $reader->elementMap['{urn:foo}language'] = fn (Reader $reader) => functionCaller($reader, [Language::class, 'fromXml'], 'urn:foo');
+        $reader->elementMap['{urn:foo}languages'] = fn (Reader $reader) => repeatingElements($reader, '{urn:foo}language');
 
         $output = $reader->parse();
 
@@ -90,10 +90,10 @@ XML;
 
         $reader = new Reader();
         $reader->XML($input);
-        $reader->elementMap['{urn:foo}person'] = (fn (Reader $reader) => functionCaller($reader, Person::class.'::fromXml', 'urn:foo'));
-        $reader->elementMap['{urn:foo}address'] = (fn (Reader $reader) => functionCaller($reader, __NAMESPACE__.'\newAddressFromXml', 'urn:foo'));
-        $reader->elementMap['{urn:foo}language'] = (fn (Reader $reader) => functionCaller($reader, fn (string $value): Language => new Language($value), 'urn:foo'));
-        $reader->elementMap['{urn:foo}languages'] = (fn (Reader $reader) => repeatingElements($reader, '{urn:foo}language'));
+        $reader->elementMap['{urn:foo}person'] = fn (Reader $reader) => functionCaller($reader, Person::class.'::fromXml', 'urn:foo');
+        $reader->elementMap['{urn:foo}address'] = fn (Reader $reader) => functionCaller($reader, __NAMESPACE__.'\newAddressFromXml', 'urn:foo');
+        $reader->elementMap['{urn:foo}language'] = fn (Reader $reader) => functionCaller($reader, fn (string $value): Language => new Language($value), 'urn:foo');
+        $reader->elementMap['{urn:foo}languages'] = fn (Reader $reader) => repeatingElements($reader, '{urn:foo}language');
 
         $output = $reader->parse();
 
@@ -125,7 +125,7 @@ XML;
 
         $reader = new Reader();
         $reader->XML($input);
-        $reader->elementMap['{urn:foo}person'] = (fn (Reader $reader) => functionCaller($reader, fn (?string $name): string => 'name: '.$name, 'urn:foo'));
+        $reader->elementMap['{urn:foo}person'] = fn (Reader $reader) => functionCaller($reader, fn (?string $name): string => 'name: '.$name, 'urn:foo');
 
         $output = $reader->parse();
 
