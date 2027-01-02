@@ -256,9 +256,9 @@ class Service
     {
         [$namespace] = self::parseClarkNotation($elementName);
 
-        $this->elementMap[$elementName] = (fn (Reader $reader) => \Sabre\Xml\Deserializer\valueObject($reader, $className, $namespace));
+        $this->elementMap[$elementName] = fn (Reader $reader) => Deserializer\valueObject($reader, $className, $namespace);
         $this->classMap[$className] = function (Writer $writer, $valueObject) use ($namespace): void {
-            \Sabre\Xml\Serializer\valueObject($writer, $valueObject, $namespace);
+            Serializer\valueObject($writer, $valueObject, $namespace);
         };
         $this->valueObjectMap[$className] = $elementName;
     }
